@@ -1,0 +1,4 @@
+dist/
+node_modules/
+public/licenses/
+yarn.lock

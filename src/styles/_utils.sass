@@ -1,0 +1,14 @@
+@use "sass:math"
+
+@function px-to-rem($size)
+    @return math.div($size, 16px) * 1rem
+
+@mixin font-size($size)
+    font-size: px-to-rem($size)
+
+@mixin fluid-font-size($minimum, $preferred, $maximum)
+    font-size: clamp(px-to-rem($minimum), $preferred, px-to-rem($maximum))
+
+@mixin grid-center
+    display: grid
+    place-items: center

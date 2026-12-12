@@ -1,0 +1,36 @@
+{
+    "name": "za-shirmoy",
+    "version": "2.0.0",
+    "private": true,
+    "type": "module",
+    "packageManager": "yarn@1.22.22",
+    "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+    },
+    "scripts": {
+        "dev": "vite",
+        "typecheck": "vue-tsc --noEmit",
+        "build": "yarn typecheck && vite build",
+        "preview": "vite preview",
+        "format": "prettier --write src vite.config.ts tsconfig.json index.html package.json .prettierrc.json README.md",
+        "format:check": "prettier --check src vite.config.ts tsconfig.json index.html package.json .prettierrc.json README.md"
+    },
+    "dependencies": {
+        "@fontsource-variable/manrope": "^5.2.0",
+        "@fontsource/noto-serif": "^5.2.0",
+        "@lucide/vue": "^1.90.0",
+        "pinia": "^3.0.4",
+        "vue": "^3.5.0",
+        "vue-router": "^4.6.0"
+    },
+    "devDependencies": {
+        "@trivago/prettier-plugin-sort-imports": "^6.1.2",
+        "@types/node": "^22.20.8",
+        "@vitejs/plugin-vue": "^6.0.5",
+        "prettier": "^3.10.2",
+        "sass": "^1.97.0",
+        "typescript": "~5.9.3",
+        "vite": "^7.3.0",
+        "vue-tsc": "^3.2.0"
+    }
+}

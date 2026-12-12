@@ -1,0 +1,166 @@
+@use "colors" as *
+@use "utils" as *
+@use "adaptive"
+
+:root
+    color-scheme: dark
+    font-family: "Manrope Variable", Arial, sans-serif
+    font-size: 100%
+    line-height: 1.55
+    color: $text
+    background: $canvas
+    --page-width: 1120px
+    --frame-inset: 12px
+    --gutter: clamp(16px, 3.5vw, 40px)
+    --mobile-nav: calc(60px + env(safe-area-inset-bottom))
+    --bottom-clearance: 82px
+    --radius: 14px
+    --serif: "Noto Serif", Georgia, serif
+    text-rendering: optimizeLegibility
+
+*, *::before, *::after
+    box-sizing: border-box
+
+body, h1, h2, h3, p, ul, dl, dd
+    margin: 0
+
+html
+    scroll-padding-top: 16px
+    scroll-padding-bottom: var(--bottom-clearance)
+    @include adaptive.below(tablet)
+        --bottom-clearance: calc(var(--mobile-nav) + 16px)
+
+h1, h2, h3
+    line-height: 1.15
+    overflow-wrap: anywhere
+
+h1
+    @include fluid-font-size(30px, 4vw, 42px)
+    font-weight: 800
+    letter-spacing: -.045em
+
+h2
+    @include fluid-font-size(19px, 2vw, 22px)
+    letter-spacing: -.02em
+
+h3
+    @include font-size(17px)
+
+a
+    color: inherit
+
+button, input, select, textarea
+    font: inherit
+
+button
+    cursor: pointer
+    &:disabled
+        cursor: default
+
+:where(a, button, input, select, textarea, summary):focus-visible
+    outline: 2px solid $accent
+    outline-offset: 3px
+    box-shadow: 0 0 0 3px $navigation-background
+
+::selection
+    color: $text-on-accent
+    background: $accent
+
+input:not([type="checkbox"]), select, textarea
+    width: 100%
+    min-width: 0
+    min-height: 44px
+    padding: 8px 12px
+    border: 1px solid $control-border
+    border-radius: 8px
+    color: $text
+    background: $canvas
+
+input::placeholder, textarea::placeholder
+    color: $text-muted
+
+input[aria-invalid="true"], textarea[aria-invalid="true"]
+    border-color: $danger
+
+textarea
+    resize: vertical
+
+input[type="checkbox"]
+    accent-color: $accent
+    width: 19px
+    height: 19px
+    flex: 0 0 auto
+
+svg
+    flex-shrink: 0
+
+.VisuallyHidden
+    position: absolute
+    width: 1px
+    height: 1px
+    padding: 0
+    overflow: hidden
+    clip-path: inset(50%)
+    white-space: nowrap
+
+.PageStack
+    display: grid
+    gap: clamp(20px, 3vw, 29px)
+
+.PageHeader
+    display: flex
+    justify-content: space-between
+    align-items: flex-end
+    flex-wrap: wrap
+    gap: 12px 16px
+    p
+        margin-top: 6px
+        color: $text-muted
+
+.Panel
+    min-width: 0
+    border: 1px solid $divider
+    border-radius: var(--radius)
+    background: $panel-background
+
+.Form
+    display: grid
+    gap: 16px
+
+    &__Grid
+        display: grid
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        gap: 14px
+
+    &__Field
+        display: grid
+        align-content: start
+        gap: 6px
+        min-width: 0
+        font-weight: 700
+        @include font-size(15px)
+        input, select, textarea
+            @include font-size(16px)
+            font-weight: 500
+
+    &__Hint
+        color: $text-muted
+        @include font-size(14px)
+        font-weight: 500
+
+    &__Error
+        color: $danger
+        @include font-size(14px)
+
+    &__Actions
+        display: flex
+        flex-wrap: wrap
+        align-items: center
+        gap: 9px
+
+
+@media (prefers-reduced-motion: reduce)
+    *, *::before, *::after
+        animation-duration: .01ms !important
+        transition-duration: .01ms !important
+        scroll-behavior: auto !important
